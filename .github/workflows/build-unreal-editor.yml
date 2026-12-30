@@ -1,7 +1,8 @@
-name: Build Unreal Engine
+name: Build
 
 on:
   workflow_dispatch:
+  push:
 
 jobs:
   build-editor:
