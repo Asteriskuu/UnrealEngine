@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-2022 #latest wont work
+    runs-on: windows-latest
     timeout-minutes: 360
     steps:
       - name: Check out source
