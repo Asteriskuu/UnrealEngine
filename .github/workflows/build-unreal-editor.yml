@@ -1,0 +1,28 @@
+name: Build Unreal Editor
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-editor:
+    runs-on: [self-hosted, windows, x64]
+    timeout-minutes: 360
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Download Unreal prerequisites
+        shell: cmd
+        run: call Setup.bat
+
+      - name: Build UnrealEditor.exe
+        shell: cmd
+        run: call Engine\Build\BatchFiles\Build.bat UnrealEditor Win64 Development -WaitMutex -FromMsBuild
+
+      - name: Upload UnrealEditor.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnrealEditor-Win64-Development
+          path: Engine/Binaries/Win64/UnrealEditor.exe
+          if-no-files-found: error
+          retention-days: 7
