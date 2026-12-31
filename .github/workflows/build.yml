@@ -14,7 +14,7 @@ jobs:
 
       - name: Download Unreal prerequisites
         shell: cmd
-        run: call Setup.bat
+        run: call Setup.bat --force -no-cache -exclude=Android -exclude=IOS -exclude=Linux -exclude=Mac -exclude=TVOS -exclude=Win32
 
       - name: Build UnrealEditor.exe
         shell: cmd
