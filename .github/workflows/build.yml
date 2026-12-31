@@ -12,9 +12,9 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Download Unreal prerequisites
+      - name: Download Unreal dependencies
         shell: cmd
-        run: call Setup.bat --force -no-cache -exclude=Android -exclude=IOS -exclude=Linux -exclude=Mac -exclude=TVOS -exclude=Win32
+        run: Engine\Binaries\DotNET\GitDependencies\win-x64\GitDependencies.exe --force -no-cache -exclude=Android -exclude=IOS -exclude=Linux -exclude=Mac -exclude=TVOS -exclude=Win32
 
       - name: Build UnrealEditor.exe
         shell: cmd
